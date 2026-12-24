@@ -1,9 +1,12 @@
-import ContactComponent from '@/components/Contact'
+import type { Metadata } from 'next'
+import Contact from '@/components/Contact'
 
-export default function ContactPage() {
+export const metadata: Metadata = { title: 'Contact' }
+
+export default function Page() {
   return (
-    <div className="min-h-screen pt-20">
-      <ContactComponent />
-    </div>
+    <>
+      <Contact />
+    </>
   )
 }

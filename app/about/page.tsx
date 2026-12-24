@@ -1,9 +1,12 @@
-import AboutComponent from '@/components/About'
+import type { Metadata } from 'next'
+import About from '@/components/About'
 
-export default function AboutPage() {
+export const metadata: Metadata = { title: 'About' }
+
+export default function Page() {
   return (
-    <div className="min-h-screen pt-20">
-      <AboutComponent />
-    </div>
+    <>
+      <About />
+    </>
   )
 }

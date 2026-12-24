@@ -1,9 +1,14 @@
-import ProjectsComponent from '@/components/Projects'
+import type { Metadata } from 'next'
+import Shipping from '@/components/Shipping'
+import Projects from '@/components/Projects'
 
-export default function ProjectsPage() {
+export const metadata: Metadata = { title: 'Projects' }
+
+export default function Page() {
   return (
-    <div className="min-h-screen pt-20">
-      <ProjectsComponent />
-    </div>
+    <>
+      <Shipping />
+      <Projects />
+    </>
   )
 }
