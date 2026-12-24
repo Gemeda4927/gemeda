@@ -1,19 +1,21 @@
 import Hero from '@/components/Hero'
-import Shipping from '@/components/Shipping'
-import Projects from '@/components/Projects'
+import TechStrip from '@/components/TechStrip'
+import Services from '@/components/Services'
+import Work from '@/components/Work'
+import Process from '@/components/Process'
 import About from '@/components/About'
-import Skills from '@/components/Skills'
-import Certificates from '@/components/CertificateList'
+import Certificates from '@/components/Certificates'
 import Contact from '@/components/Contact'
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Shipping />
-      <Projects />
+      <TechStrip />
+      <Services />
+      <Work />
+      <Process />
       <About />
-      <Skills />
       <Certificates />
       <Contact />
     </>

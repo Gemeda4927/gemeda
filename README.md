@@ -9,11 +9,10 @@ Source code of my personal site. It shows the apps I build, where I have worked,
 <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16"/>
 <img src="https://img.shields.io/badge/React_19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19"/>
 <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/Tailwind_CSS_4-0EA5E9?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4"/>
 
 <br/>
 
-<img src="docs/home.webp" width="100%" alt="Home page with two Biibbee app screens"/>
+<img src="docs/home.webp" width="100%" alt="Home page with the work log"/>
 
 </div>
 
@@ -21,24 +20,27 @@ Source code of my personal site. It shows the apps I build, where I have worked,
 
 | Section | What it shows |
 | :-- | :-- |
-| **Now shipping** | Biibbee and Garmadu, my own apps in closed testing on Google Play |
-| **Projects** | Nine work, university and community projects, with a mobile and web filter |
+| **Work log** | Real events, newest first: releases, lessons and certificates |
+| **What I do** | Mobile, backend and web work, with real code from one of my APIs |
+| **Work** | 11 apps and sites with a mobile and web filter, led by Biibbee and Garmadu |
+| **Process** | How an idea becomes a release |
 | **About** | Experience, education and a signed recommendation |
 | **Certificates** | A page for each of the 11 certificates |
 | **Contact** | A form that sends to my inbox, plus direct links |
 
 <table>
 <tr>
-<td width="50%"><img src="docs/projects.webp" alt="Projects section"/></td>
-<td width="50%"><img src="docs/about.webp" alt="About section"/></td>
+<td width="50%"><img src="docs/work.webp" alt="Work section"/></td>
+<td width="50%"><img src="docs/dark.webp" alt="Dark theme"/></td>
 </tr>
 </table>
 
 ## <img src="https://api.iconify.design/lucide/gauge.svg?color=%23ea580c" width="22" align="top" alt=""/>&nbsp; How it is built
 
-- Pages are generated at build time, so they load as plain HTML.
+- The whole site is exported as static files, so it runs on any web host.
+- Light and dark themes, and a command menu on Ctrl + K.
 - Fonts are served from the site itself, with no request to Google Fonts.
-- Images are WebP and resized by Next.js for each screen.
+- Images are small WebP files.
 - It includes a sitemap, a share image and structured data for search engines.
 - It works by keyboard and respects the reduced motion setting.
 
@@ -59,16 +61,17 @@ Then open http://localhost:3000.
 | :-- | :-- |
 | `npm run dev` | Starts the site and reloads when you edit |
 | `npm run typecheck` | Checks the TypeScript types |
-| `npm run build` | Makes the production build |
-| `npm start` | Serves the production build |
+| `npm run build` | Writes the finished site to `out/` |
+
+To publish, upload everything inside `out/` to the web root of your host, including the hidden `.htaccess` file.
 
 ## <img src="https://api.iconify.design/lucide/pencil.svg?color=%232563eb" width="22" align="top" alt=""/>&nbsp; Change the content
 
 | To change | Edit |
 | :-- | :-- |
-| Projects, experience, skills, links, email | `lib/data.ts` |
-| Biibbee and Garmadu | `components/Shipping.tsx` |
-| Certificates | `components/certificates.tsx`, with images in `public/certificates` |
+| Work log, projects, experience, links, email | `lib/data.ts` |
+| Colors and fonts | The tokens at the top of `app/globals.css` |
+| Certificates | `lib/certificates.ts`, with images in `public/certificates` |
 | Resume | Replace `public/Gemeda Tamiru.pdf`, keeping the same name |
 | Contact form account | The EmailJS IDs in `components/Contact.tsx` |
 
@@ -77,7 +80,7 @@ Then open http://localhost:3000.
 ```text
 app/          pages, layout, sitemap and robots
 components/   one file for each section
-lib/data.ts   all the text and links
+lib/          all the text, links and certificates
 public/       images, certificates and resume
 docs/         screenshots for this README
 ```

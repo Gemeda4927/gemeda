@@ -1,12 +1,5 @@
-import type { Metadata } from 'next'
-import Contact from '@/components/Contact'
-
-export const metadata: Metadata = { title: 'Contact' }
+import Redirect from '@/components/Redirect'
 
 export default function Page() {
-  return (
-    <>
-      <Contact />
-    </>
-  )
+  return <Redirect to="/#contact" />
 }

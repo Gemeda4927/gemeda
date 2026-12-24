@@ -2,11 +2,14 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-32 sm:px-8">
-      <h1 className="font-display text-4xl font-semibold">This page doesn&rsquo;t exist</h1>
-      <Link href="/" className="btn btn-primary mt-8">
-        Go to the home page
-      </Link>
+    <div className="container notice">
+      <h1 className="title">This page doesn&rsquo;t exist.</h1>
+      <p className="sub">The address may be old or mistyped.</p>
+      <div className="actions" style={{ marginTop: '2rem' }}>
+        <Link href="/" className="btn btn-primary">
+          Go to the home page
+        </Link>
+      </div>
     </div>
   )
 }

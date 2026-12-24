@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { Send } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { person, socials } from '@/lib/data'
 
 const SERVICE_ID = 'service_ddftk0f'
@@ -11,8 +11,7 @@ const PUBLIC_KEY = 'h7PUBGSHAtOjbLw7N'
 // Inbox the EmailJS form delivers to. Unchanged from the previous version.
 const FORM_INBOX = 'gemedat471@gmail.com'
 
-const field =
-  'mt-1.5 block w-full rounded-lg border border-slate-600 bg-slate-800 px-3.5 py-2.5 text-base text-white focus:border-brand focus:outline-none'
+const needs = ['Mobile app', 'Website', 'API', 'Job offer', 'Something else']
 
 export default function Contact() {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
@@ -30,7 +29,7 @@ export default function Contact() {
         {
           from_name: get('name'),
           from_email: get('email'),
-          subject: get('subject'),
+          subject: `Portfolio: ${get('need')}`,
           message: get('message'),
           to_email: FORM_INBOX,
           reply_to: get('email'),
@@ -45,60 +44,54 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-slate-900 text-white">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-20">
+    <section id="contact" className="band">
+      <div className="container contact">
         <div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Have something to build?</h2>
-          <p className="mt-4 max-w-md leading-relaxed text-slate-300">
-            I&rsquo;m open to full-time roles and freelance projects in Flutter and full-stack development.
-          </p>
-          <a
-            href={`mailto:${person.email}`}
-            className="mt-8 inline-block break-all text-lg font-semibold text-green-400 underline decoration-green-700 underline-offset-4 hover:decoration-green-400"
-          >
+          <h2 className="title">Have something to build?</h2>
+          <p className="sub">I&rsquo;m open to full-time roles and freelance projects in Flutter and full-stack development.</p>
+          <a href={`mailto:${person.email}`} className="mail">
             {person.email}
           </a>
-          <p className="mt-2 text-sm text-slate-400">{person.location} (UTC+3)</p>
-          <ul className="mt-8 flex gap-6 text-sm">
+          <div className="actions">
             {socials.map((s) => (
-              <li key={s.label}>
-                <a href={s.href} className="text-slate-200 hover:underline">
-                  {s.label}
-                </a>
-              </li>
+              <a key={s.label} href={s.href} className="btn btn-ghost">
+                {s.label}
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
-        <form onSubmit={submit} className="space-y-5">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <label className="text-sm font-medium">
-              Name
-              <input name="name" required maxLength={100} autoComplete="name" className={field} />
+        <form onSubmit={submit} className="form">
+          <div className="row-2">
+            <label className="field">
+              Your name
+              <input name="name" required maxLength={100} autoComplete="name" />
             </label>
-            <label className="text-sm font-medium">
+            <label className="field">
               Email
-              <input name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
+              <input name="email" type="email" required maxLength={200} autoComplete="email" />
             </label>
           </div>
-          <label className="block text-sm font-medium">
-            Subject
-            <input name="subject" required maxLength={150} className={field} />
-          </label>
-          <label className="block text-sm font-medium">
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div className="needs">
+              {needs.map((n, i) => (
+                <label key={n}>
+                  <input type="radio" name="need" value={n} defaultChecked={i === 0} /> {n}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <label className="field">
             Message
-            <textarea name="message" required rows={5} maxLength={5000} className={field} />
+            <textarea name="message" required maxLength={5000} />
           </label>
-          <button
-            type="submit"
-            disabled={state === 'sending'}
-            className="btn bg-brand text-slate-950 hover:bg-green-400 disabled:opacity-60"
-          >
-            <Send size={16} aria-hidden /> {state === 'sending' ? 'Sending' : 'Send message'}
+          <button type="submit" className="btn btn-primary" disabled={state === 'sending'}>
+            {state === 'sending' ? 'Sending' : 'Send message'} <ArrowRight size={17} aria-hidden />
           </button>
-          <p role="status" className="min-h-6 text-sm">
-            {state === 'sent' && <span className="text-green-400">Sent. Thank you, I&rsquo;ll reply by email.</span>}
+          <p role="status" className="status">
+            {state === 'sent' && <span className="ok">Sent. Thank you, I&rsquo;ll reply by email.</span>}
             {state === 'error' && (
-              <span className="text-amber-300">The message didn&rsquo;t send. Please email {person.email} instead.</span>
+              <span className="bad">The message didn&rsquo;t send. Please email {person.email} instead.</span>
             )}
           </p>
         </form>

@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/inter'
-import '@fontsource-variable/fraunces'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/jetbrains-mono'
 import './globals.css'
-import Navbar from '@/components/Navbar'
+import Chrome from '@/components/Chrome'
 import Footer from '@/components/Footer'
 import { person, site, socials } from '@/lib/data'
 
@@ -22,7 +23,10 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: site.title, description: site.description, images: ['/og.png'] },
 }
 
-export const viewport: Viewport = { themeColor: '#ffffff' }
+export const viewport: Viewport = { themeColor: '#f6f5f1' }
+
+// Runs before the first paint, so a saved dark theme never flashes light.
+const themeScript = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem('theme')==='dark')d.removeAttribute('data-theme')}catch(e){}})()`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -37,15 +41,15 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang="en" data-theme="light" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
-        >
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <Navbar />
+        <Chrome />
         <main id="main">{children}</main>
         <Footer />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
