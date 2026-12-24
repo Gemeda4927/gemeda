@@ -1,10 +1,14 @@
-import ContactComponent from '@/components/Contact'
-import SkillsCompnent from '@/components/Skills'
+import type { Metadata } from 'next'
+import Skills from '@/components/Skills'
+import Certificates from '@/components/CertificateList'
 
-export default function SkillsPage() {
+export const metadata: Metadata = { title: 'Skills' }
+
+export default function Page() {
   return (
-    <div className="min-h-screen pt-20">
-      <SkillsCompnent />
-    </div>
+    <>
+      <Skills />
+      <Certificates />
+    </>
   )
 }

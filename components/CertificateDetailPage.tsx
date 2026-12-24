@@ -8,7 +8,6 @@ import {
   Calendar,
   Building2,
   Award,
-  Fingerprint,
   Download,
   ZoomIn,
   Share2,
@@ -53,7 +52,7 @@ export default function CertificateDetailPage({
 
   const handleShare = async () => {
     const shareData = {
-      title: `${certificate.title} — Certificate`,
+      title: `${certificate.title} | Certificate`,
       text: certificate.description,
       url: window.location.href,
     };
@@ -62,7 +61,7 @@ export default function CertificateDetailPage({
         await navigator.share(shareData);
         return;
       } catch {
-        // user cancelled or share failed — fall through to clipboard
+        // user cancelled or share failed: fall through to clipboard
       }
     }
     await navigator.clipboard.writeText(window.location.href);
@@ -233,13 +232,13 @@ export default function CertificateDetailPage({
             flexWrap: 'wrap',
           }}
         >
-          <Link href="/#certifications" style={{ textDecoration: 'none' }}>
+          <Link href="/#certificates" style={{ textDecoration: 'none' }}>
             <span
               className="pill-secondary pill-btn"
               style={{ padding: '7px 14px 7px 10px', fontSize: 10.5 }}
             >
               <ArrowLeft size={12} strokeWidth={2.5} />
-              Certifications
+              Certificates
             </span>
           </Link>
 
@@ -323,7 +322,7 @@ export default function CertificateDetailPage({
                 </div>
                 <h1
                   style={{
-                    fontFamily: "'Fraunces', Georgia, serif",
+                    fontFamily: "'Fraunces Variable', Georgia, serif",
                     fontOpticalSizing: 'auto',
                     fontSize: 24,
                     fontWeight: 600,
@@ -359,7 +358,7 @@ export default function CertificateDetailPage({
                 }}
               >
                 <CheckCircle2 size={11} strokeWidth={2.5} style={{ color: 'var(--foil)' }} />
-                <span style={{ fontSize: 9.5, fontWeight: 700, color: '#8A6B22' }}>Verified credential</span>
+                <span style={{ fontSize: 9.5, fontWeight: 700, color: '#8A6B22' }}>Certificate</span>
               </div>
             </div>
           </div>
@@ -421,14 +420,14 @@ export default function CertificateDetailPage({
                       Expand
                     </div>
 
-                    {/* Ornamental corners — diploma frame cue */}
+                    {/* Ornamental corners: diploma frame cue */}
                     <span className="frame-corner" style={{ top: 6, left: 6, borderRight: 'none', borderBottom: 'none' }} />
                     <span className="frame-corner" style={{ top: 6, right: 6, borderLeft: 'none', borderBottom: 'none' }} />
                     <span className="frame-corner" style={{ bottom: 6, left: 6, borderRight: 'none', borderTop: 'none' }} />
                     <span className="frame-corner" style={{ bottom: 6, right: 6, borderLeft: 'none', borderTop: 'none' }} />
                   </button>
 
-                  {/* Foil seal — signature element */}
+                  {/* Foil seal: signature element */}
                   <div
                     style={{
                       position: 'absolute',
@@ -520,19 +519,9 @@ export default function CertificateDetailPage({
                   <span className="ledger-fill" />
                   <span className="ledger-value">{certificate.year}</span>
                 </div>
-                <div className="ledger-row">
-                  <span className="ledger-label">
-                    <Fingerprint size={11} strokeWidth={2.5} style={{ color: 'var(--accent)' }} />
-                    Credential ID
-                  </span>
-                  <span className="ledger-fill" />
-                  <span className="ledger-value" style={{ fontFamily: "'JetBrains Mono', monospace", fontWeight: 500 }}>
-                    {slug}
-                  </span>
-                </div>
               </div>
 
-              <Link href="/#certifications" style={{ textDecoration: 'none' }}>
+              <Link href="/#certificates" style={{ textDecoration: 'none' }}>
                 <span
                   style={{
                     display: 'inline-flex',
@@ -559,7 +548,7 @@ export default function CertificateDetailPage({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: prev && next ? '1fr 1fr' : '1fr',
+              gridTemplateColumns: prev && next ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)',
               gap: 12,
               marginTop: 18,
             }}
@@ -716,7 +705,7 @@ export default function CertificateDetailPage({
         <div style={{ textAlign: 'center', marginTop: 28, fontSize: 9.5, color: 'var(--muted)', letterSpacing: '0.02em' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
             <CheckCircle2 size={10} strokeWidth={2.5} style={{ color: 'var(--accent)' }} />
-            Verified by <span style={{ color: 'var(--accent-deep)', fontWeight: 700 }}>{certificate.issuer}</span> · {certificate.year}
+            Issued by <span style={{ color: 'var(--accent-deep)', fontWeight: 700 }}>{certificate.issuer}</span> · {certificate.year}
           </span>
         </div>
       </div>
@@ -776,7 +765,7 @@ export default function CertificateDetailPage({
           >
             <Image
               src={certificate.imageUrl}
-              alt={`${certificate.title} Certificate — full view`}
+              alt={`${certificate.title} Certificate, full view`}
               width={1000}
               height={700}
               style={{

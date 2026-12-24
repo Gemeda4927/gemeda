@@ -51,10 +51,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${certificate.title} - Certificate`,
+    title: `${certificate.title}`,
     description: certificate.description,
     openGraph: {
-      title: `${certificate.title} - Verified Certificate`,
+      title: `${certificate.title}`,
       description: certificate.description,
       type: 'website',
       images: certificate.imageUrl ? [certificate.imageUrl] : [],

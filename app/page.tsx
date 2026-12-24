@@ -1,21 +1,21 @@
 import Hero from '@/components/Hero'
-import About from '@/components/About'
+import Shipping from '@/components/Shipping'
 import Projects from '@/components/Projects'
+import About from '@/components/About'
 import Skills from '@/components/Skills'
-import Certifications from '@/components/Certifications'  // Add this
+import Certificates from '@/components/CertificateList'
 import Contact from '@/components/Contact'
-import GoogledToday from '@/components/Googledtoday'
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <>
       <Hero />
-      <About />
+      <Shipping />
       <Projects />
+      <About />
       <Skills />
-      <Certifications />
-      <GoogledToday/> 
+      <Certificates />
       <Contact />
-    </div>
+    </>
   )
 }

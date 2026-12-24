@@ -1,30 +1,30 @@
 {
-  "name": "portfolio-website",
+  "name": "gemedatam-portfolio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
-    "framer-motion": "^12.23.26",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
     "lucide-react": "^0.562.0",
-    "next": "16.1.1",
-    "nodemailer": "^8.0.1",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-github-calendar": "^5.0.5",
-    "react-icons": "^5.5.0"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-    "@types/nodemailer": "^7.0.9",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "tailwindcss": "^4",
     "typescript": "^5"
-  }
+  },
+  "description": "Personal portfolio of Gemeda Tamiru, software engineer",
+  "homepage": "https://gemedatam.com"
 }
